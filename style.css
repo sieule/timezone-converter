@@ -1,145 +1,416 @@
-body {
-    font-family: Arial, sans-serif;
-    background-color: #0d1117;
-    color: #c9d1d9;
-    padding: 20px;
+@import url('https://unpkg.com/@exis9/jdecked-twemoji@17.0.3/twemoji.min.css');
+
+:root {
+    --bg: #0d1117;
+    --bg-elev: #161b22;
+    --bg-elev-2: #1c2230;
+    --bg-input: #010409;
+    --border: #30363d;
+    --border-strong: #3d444d;
+    --text: #e6edf3;
+    --text-dim: #8b949e;
+    --text-soft: #c9d1d9;
+    --accent: #238636;
+    --accent-hover: #2ea043;
+    --accent-glow: rgba(46, 160, 67, 0.35);
+    --link: #58a6ff;
+    --link-glow: rgba(88, 166, 255, 0.25);
+    --radius: 8px;
+    --radius-lg: 14px;
 }
 
-h2 {
+* { box-sizing: border-box; }
+
+html, body { height: 100%; }
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Arial, "Jdecked Twemoji", sans-serif;
+    color: var(--text);
+    background:
+        radial-gradient(1200px 600px at 20% 0%, rgba(46, 160, 67, 0.10), transparent 60%),
+        radial-gradient(900px 500px at 100% 100%, rgba(88, 166, 255, 0.08), transparent 60%),
+        var(--bg);
+    display: grid;
+    place-items: center;
+    padding: 64px 20px 24px;
+}
+
+/* ---------- CARD ---------- */
+.container {
+    width: min(640px, 100%);
+    padding: 28px 24px 24px;
+    background: linear-gradient(180deg, var(--bg-elev) 0%, #12171e 100%);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    box-shadow:
+        0 1px 0 rgba(255, 255, 255, 0.03) inset,
+        0 20px 50px rgba(0, 0, 0, 0.55);
+}
+
+h1 {
+    margin: 0 0 22px;
+    font-size: 21px;
+    font-weight: 600;
+    letter-spacing: .3px;
     text-align: center;
     color: #f0f6fc;
+    position: relative;
+    padding-bottom: 14px;
+    line-height: 1.35;
 }
 
+h1::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    transform: translateX(-50%);
+    width: 48px;
+    height: 3px;
+    border-radius: 3px;
+    background: linear-gradient(90deg, var(--accent), var(--accent-hover));
+}
+
+/* ---------- FORM ---------- */
 form {
-    max-width: 600px;
-    margin: 0 auto;
     display: flex;
     flex-direction: column;
-    gap: 15px;
+    gap: 18px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
 }
 
 label {
-    font-weight: bold;
-    color: #f0f6fc;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-dim);
+    letter-spacing: .2px;
 }
 
-input, select, button {
-    padding: 8px;
-    margin-top: 5px;
-    background-color: #0d1117;
-    color: #c9d1d9;
-    border: 1px solid #30363d;
+label .hint {
+    font-weight: 400;
+    color: var(--text-dim);
+    font-size: 12px;
+    margin-left: 4px;
+    opacity: .75;
+}
+
+/* ---------- INPUTS ---------- */
+input[type="text"],
+input[type="time"],
+input[type="date"],
+select {
+    width: 100%;
+    padding: 11px 14px;
+    background: var(--bg-input);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    font-family: inherit;
+    font-size: 14px;
     color-scheme: dark;
+    transition: border-color .15s, box-shadow .15s, background .15s;
 }
 
-button {
-    background-color: #238636;
-    color: white;
-    border: none;
-    cursor: pointer;
-    font-size: 16px;
+input[type="text"]:hover,
+input[type="time"]:hover,
+input[type="date"]:hover,
+select:hover {
+    border-color: var(--border-strong);
 }
 
-button:hover {
-    background-color: #2ea043;
+input[type="text"]:focus,
+input[type="time"]:focus,
+input[type="date"]:focus,
+select:focus {
+    outline: none;
+    border-color: var(--accent-hover);
+    background: #000;
+    box-shadow: 0 0 0 3px var(--accent-glow);
 }
 
+input::placeholder {
+    color: var(--text-dim);
+}
+
+input[disabled],
 input[readonly] {
-    background-color: #161b22;
-    color: #c9d1d9;
+    background: var(--bg-elev);
+    color: var(--text-soft);
+    border-color: var(--border);
+    cursor: default;
 }
 
-/* ===== DARK THEME CHO SELECT2 ===== */
+input[disabled]:focus,
+input[readonly]:focus {
+    box-shadow: none;
+    border-color: var(--border);
+    background: var(--bg-elev);
+}
 
-/* 1. Khung chọn (selection box) */
+/* Result input nổi bật khi có giá trị */
+#input7:not(:placeholder-shown) {
+    color: #a5d6ff;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 15px;
+    font-weight: 600;
+    text-align: center;
+    cursor: pointer;
+}
+
+#input7:not(:placeholder-shown):hover {
+    border-color: var(--link);
+    background: rgba(88, 166, 255, 0.04);
+}
+
+#input7.copied {
+    background: rgba(46, 160, 67, 0.15) !important;
+    border-color: var(--accent-hover) !important;
+    color: #3fb950 !important;
+}
+
+/* ---------- BUTTON ---------- */
+.btn {
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 500;
+    padding: 12px 20px;
+    border-radius: var(--radius);
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: background .15s, border-color .15s, transform .05s, box-shadow .15s;
+    white-space: nowrap;
+}
+
+.btn:active { transform: translateY(1px); }
+
+.btn-primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+    letter-spacing: .2px;
+}
+
+.btn-primary:hover {
+    background: var(--accent-hover);
+    border-color: var(--accent-hover);
+    box-shadow: 0 0 0 3px var(--accent-glow);
+}
+
+/* ---------- SELECT2 DARK THEME ---------- */
+
+/* Container chọn */
 .select2-container--default .select2-selection--single {
-    background-color: #0d1117 !important;
-    border: 1px solid #30363d !important;
-    border-radius: 6px !important;
-    height: 36px !important;
+    background-color: var(--bg-input) !important;
+    border: 1px solid var(--border) !important;
+    border-radius: var(--radius) !important;
+    height: 44px !important;
+    transition: border-color .15s, box-shadow .15s, background .15s;
 }
 
-/* 2. Văn bản đã chọn */
+.select2-container--default.select2-container--focus .select2-selection--single,
+.select2-container--default.select2-container--open .select2-selection--single {
+    border-color: var(--accent-hover) !important;
+    background-color: #000 !important;
+    box-shadow: 0 0 0 3px var(--accent-glow) !important;
+    outline: none !important;
+}
+
+/* Văn bản đã chọn */
 .select2-container--default .select2-selection--single .select2-selection__rendered {
-    color: #c9d1d9 !important;
-    line-height: 36px !important;
+    color: var(--text) !important;
+    line-height: 42px !important;
+    padding-left: 4px !important;
+    padding-right: 28px !important;
 }
 
-/* 3. Placeholder */
+/* Placeholder */
 .select2-container--default .select2-selection--single .select2-selection__placeholder {
-    color: #8b949e !important;
+    color: var(--text-dim) !important;
 }
 
-/* 4. Mũi tên xuống (caret) - chuyển sang màu trắng */
+/* Mũi tên */
+.select2-container--default .select2-selection--single .select2-selection__arrow {
+    height: 42px !important;
+    right: 8px !important;
+}
+
 .select2-container--default .select2-selection--single .select2-selection__arrow b {
-    border-color: #8b949e transparent transparent transparent !important;
+    border-color: var(--text-dim) transparent transparent transparent !important;
 }
 
-/* 5. Dropdown (danh sách thả xuống) */
+.select2-container--default.select2-container--open .select2-selection--single .select2-selection__arrow b {
+    border-color: transparent transparent var(--text-dim) transparent !important;
+}
+
+/* Dropdown */
 .select2-dropdown {
-    background-color: #161b22 !important;
-    border: 1px solid #30363d !important;
-    border-radius: 6px !important;
+    background-color: var(--bg-elev) !important;
+    border: 1px solid var(--border-strong) !important;
+    border-radius: var(--radius) !important;
+    overflow: hidden;
+    margin-top: 4px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
 }
 
-/* 6. Ô tìm kiếm trong dropdown */
+/* Ô tìm kiếm */
 .select2-search--dropdown {
-    background-color: #0d1117 !important;
+    background-color: var(--bg-elev) !important;
     padding: 8px !important;
 }
 
 .select2-search__field {
-    background-color: #0d1117 !important;
-    color: #c9d1d9 !important;
-    border: 1px solid #30363d !important;
+    background-color: var(--bg-input) !important;
+    color: var(--text) !important;
+    border: 1px solid var(--border) !important;
     border-radius: 6px !important;
-    padding: 6px 10px !important;
+    padding: 8px 12px !important;
+    font-family: inherit !important;
+    font-size: 13px !important;
+    outline: none !important;
 }
 
 .select2-search__field:focus {
-    outline: none !important;
-    border-color: #58a6ff !important;
-    box-shadow: 0 0 0 3px rgba(88, 166, 255, 0.3) !important;
+    border-color: var(--link) !important;
+    box-shadow: 0 0 0 3px var(--link-glow) !important;
 }
 
-/* 7. Danh sách kết quả */
+/* Danh sách kết quả */
 .select2-results {
-    background-color: #161b22 !important;
+    background-color: var(--bg-elev) !important;
+    max-height: 280px !important;
 }
 
 .select2-results__option {
-    color: #c9d1d9 !important;
-    padding: 8px 12px !important;
+    color: var(--text-soft) !important;
+    padding: 9px 12px !important;
+    font-size: 13.5px !important;
 }
 
-/* 8. Khi di chuột vào một option */
 .select2-results__option--highlighted {
-    background-color: #1f3a5f !important;
-    color: #58a6ff !important;
+    background-color: rgba(88, 166, 255, 0.12) !important;
+    color: var(--link) !important;
 }
 
-/* 9. Option đang được chọn */
 .select2-results__option[aria-selected="true"] {
-    background-color: #0d1117 !important;
-    color: #58a6ff !important;
+    background-color: var(--bg-input) !important;
+    color: var(--link) !important;
 }
 
-/* 10. Thanh cuộn (tùy chọn) */
-.select2-results::-webkit-scrollbar {
-    width: 6px;
-}
-.select2-results::-webkit-scrollbar-track {
-    background: #161b22;
-}
-.select2-results::-webkit-scrollbar-thumb {
-    background: #30363d;
-    border-radius: 10px;
-}
-.select2-results::-webkit-scrollbar-thumb:hover {
-    background: #484f58;
+.select2-results__option--highlighted[aria-selected="true"] {
+    background-color: rgba(88, 166, 255, 0.18) !important;
 }
 
-#input7 {
-    width: 100%;
-    box-sizing: border-box;
+/* "No results" / "Searching" */
+.select2-results__message {
+    color: var(--text-dim) !important;
+    padding: 12px !important;
+}
+
+/* Scrollbar */
+.select2-results__options::-webkit-scrollbar { width: 8px; }
+.select2-results__options::-webkit-scrollbar-track { background: transparent; }
+.select2-results__options::-webkit-scrollbar-thumb {
+    background: var(--border-strong);
+    border-radius: 6px;
+}
+.select2-results__options::-webkit-scrollbar-thumb:hover { background: #4a5360; }
+
+/* Badge GMT trong dropdown */
+.offset-badge {
+    display: inline-block;
+    margin-left: 6px;
+    padding: 1px 6px;
+    background: rgba(46, 160, 67, 0.15);
+    color: #3fb950;
+    border: 1px solid rgba(46, 160, 67, 0.35);
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: .2px;
+    vertical-align: middle;
+}
+
+/* ---------- TOP BAR (fixed) ---------- */
+.lang-selector {
+    position: fixed;
+    top: 12px;
+    right: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 10px;
+    background: rgba(22, 27, 34, 0.92);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    z-index: 100;
+    backdrop-filter: blur(8px);
+}
+
+.lang-selector label {
+    font-size: 13px;
+    color: var(--text-dim);
+    margin: 0;
+    font-weight: 400;
+}
+
+.lang-selector select {
+    padding: 4px 8px;
+    border-radius: 5px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 13px;
+    cursor: pointer;
+    width: auto;
+    transition: border-color .15s;
+}
+
+.lang-selector select:focus {
+    outline: none;
+    border-color: var(--accent-hover);
+    box-shadow: none;
+    background: var(--bg);
+}
+
+.home-btn {
+    position: fixed;
+    top: 12px;
+    left: 12px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    background: rgba(22, 27, 34, 0.92);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    color: var(--text);
+    text-decoration: none;
+    font-size: 13px;
+    z-index: 100;
+    backdrop-filter: blur(8px);
+    transition: background .2s, border-color .2s, color .2s;
+}
+
+.home-btn:hover {
+    background: var(--accent);
+    border-color: var(--accent-hover);
+    color: #fff;
+}
+
+.home-btn span[aria-hidden] { font-size: 15px; line-height: 1; }
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width: 560px) {
+    body { padding: 56px 14px 18px; }
+    .container { padding: 22px 18px 18px; border-radius: 12px; }
+    h1 { font-size: 18px; }
+    .lang-selector label { display: none; }
 }
