@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <title>Chuyển đổi múi giờ theo thành phố</title>
     <link rel="shortcut icon" href="/images/favicon.ico" type="image/x-icon">
@@ -15,36 +15,76 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/luxon/3.2.0/luxon.min.js"></script>
 </head>
 <body>
-    <h2>🌍 Chuyển đổi múi giờ theo thành phố</h2>
+    <a href="/" class="home-btn" title="Home">
+        <span aria-hidden="true">🏠</span>
+        <span data-i18n="button_home">Về trang chủ</span>
+    </a>
 
-    <form id="timeZoneForm">
-        <!-- Vị trí ban đầu -->
-        <label for="input1">📍 Vị trí ban đầu <span class="hint">(thành phố / quốc gia)</span></label>
-        <select id="input1" onchange="updateDescription('input1', 'input2')"></select>
-        <input type="text" id="input2" disabled placeholder="Múi giờ sẽ hiển thị khi bạn chọn">
+    <div class="lang-selector">
+        <label for="langSelect" data-i18n="lang_label">Ngôn ngữ</label>
+        <select id="langSelect">
+            <option value="vi">Tiếng Việt</option>
+            <option value="en">English</option>
+            <option value="ja">日本語</option>
+        </select>
+    </div>
 
-        <!-- Giờ & Ngày -->
-        <label for="input3">🕒 Giờ (hh:mm)</label>
-        <input type="time" id="input3" required>
+    <main class="container">
+        <h1 data-i18n="heading">🌍 Chuyển đổi múi giờ theo thành phố</h1>
 
-        <label for="input4">📅 Ngày (dd/mm/yyyy)</label>
-        <input type="date" id="input4" required>
+        <form id="timeZoneForm">
+            <!-- Vị trí ban đầu -->
+            <div class="form-group">
+                <label for="input1">
+                    <span data-i18n="label_input1">📍 Vị trí ban đầu</span>
+                    <span class="hint" data-i18n="hint_city_country">(thành phố / quốc gia)</span>
+                </label>
+                <select id="input1"></select>
+                <input type="text" id="input2" disabled
+                       data-i18n-placeholder="placeholder_input2"
+                       placeholder="Múi giờ sẽ hiển thị khi bạn chọn">
+            </div>
 
-        <!-- Vị trí cần chuyển -->
-        <label for="input5">🎯 Vị trí cần chuyển <span class="hint">(thành phố / quốc gia)</span></label>
-        <select id="input5" onchange="updateDescription('input5', 'input6')"></select>
-        <input type="text" id="input6" disabled placeholder="Múi giờ sẽ hiển thị khi bạn chọn">
+            <!-- Giờ -->
+            <div class="form-group">
+                <label for="input3" data-i18n="label_input3">🕒 Giờ (hh:mm)</label>
+                <input type="time" id="input3" required>
+            </div>
 
-        <button type="button" onclick="convertTime()">🔄 Chuyển đổi</button>
+            <!-- Ngày -->
+            <div class="form-group">
+                <label for="input4" data-i18n="label_input4">📅 Ngày (dd/mm/yyyy)</label>
+                <input type="date" id="input4" required>
+            </div>
 
-        <!-- Kết quả -->
-        <div class="result-row">
-            <label for="input7">⏰ Thời gian tại vị trí cần chuyển <span class="hint">(nhấn vào để sao chép)</span></label>
-            <input type="text" id="input7" readonly placeholder="Kết quả sẽ hiển thị ở đây">
-        </div>
-    </form>
+            <!-- Vị trí cần chuyển -->
+            <div class="form-group">
+                <label for="input5">
+                    <span data-i18n="label_input5">🎯 Vị trí cần chuyển</span>
+                    <span class="hint" data-i18n="hint_city_country">(thành phố / quốc gia)</span>
+                </label>
+                <select id="input5"></select>
+                <input type="text" id="input6" disabled
+                       data-i18n-placeholder="placeholder_input2"
+                       placeholder="Múi giờ sẽ hiển thị khi bạn chọn">
+            </div>
 
-    <!-- File script chính -->
+            <button type="button" id="convertButton" class="btn btn-primary"
+                    data-i18n="button_convert">🔄 Chuyển đổi</button>
+
+            <!-- Kết quả -->
+            <div class="form-group result-row">
+                <label for="input7">
+                    <span data-i18n="label_input7">⏰ Thời gian tại vị trí cần chuyển</span>
+                    <span class="hint" data-i18n="hint_click_copy">(nhấn vào để sao chép)</span>
+                </label>
+                <input type="text" id="input7" readonly
+                       data-i18n-placeholder="placeholder_input7"
+                       placeholder="Kết quả sẽ hiển thị ở đây">
+            </div>
+        </form>
+    </main>
+
     <script src="script.js"></script>
 </body>
 </html>
