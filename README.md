@@ -4,7 +4,7 @@ A simple, interactive web tool that converts time and date between two selected 
 
 ## 🚀 Live Demo
 
-Check out the live demo: [https://sieu.io.vn/github/timezone-converter](https://sieu.io.vn/github/timezone-converter)
+Check out the live demo: [https://sieu.io.vn/github/timezone-converter/](https://sieu.io.vn/github/timezone-converter/)
 
 ## ✨ Features
 
